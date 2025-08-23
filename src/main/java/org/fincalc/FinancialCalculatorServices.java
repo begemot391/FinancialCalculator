@@ -2,8 +2,8 @@ package org.fincalc;
 
 public class FinancialCalculatorServices {
 
-    public int findAmountAllMonths( long[] amounts ) {
-         int sum = 0;
+    public long findAmountAllMonths( long[] amounts ) {
+         long sum = 0;
 
          for ( long t : amounts ) {
               sum += t;
@@ -12,12 +12,9 @@ public class FinancialCalculatorServices {
          return sum;
     }
 
-    public int findAverageAmount( long[] amounts ) {
+    public long findAverageAmount( long[] amounts ) {
 
-        int sum = findAmountAllMonths( amounts );
-        int averageAmount = sum / amounts.length;
-
-        return averageAmount;
+        return findAmountAllMonths( amounts ) / amounts.length;
     }
 
     public int findMonthMaxSails( long[] amounts ) {
@@ -53,7 +50,7 @@ public class FinancialCalculatorServices {
     public int findAverageMonthMin( long[] amounts ) {
 
         int AverageMonthMinCount = 0;
-        int averageAmount = findAverageAmount( amounts );
+        long averageAmount = findAverageAmount( amounts );
 
         for ( int i = 0; i< amounts.length; i++ ) {
 
